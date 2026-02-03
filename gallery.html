@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دار الأرقم | المعرض</title>
+    <meta name="description" content="شاهد معرض أنشطتنا وبيئتنا التعليمية وحفل التخرج في دار الأرقم.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(46, 125, 50, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            box-sizing: border-box;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body lang="ar">
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <nav>
+                <a href="index.html" class="logo"
+                    style="display: flex; align-items: center; gap: 15px; text-decoration: none;">
+                    <img src="assets/images/logo.jpg" alt="شعار دار الأرقم" style="height: 60px; border-radius: 5px;">
+                    <span
+                        style="color: var(--primary-color); font-weight: 700; font-size: 1.2rem; white-space: nowrap;">مركز
+                        دار الأرقم للعلوم الشرعية</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">عن المركز</a></li>
+                    <li><a href="services.html">برامجنا</a></li>
+                    <li><a href="gallery.html" class="active">المعرض</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+                <div class="mobile-toggle">
+                    <i class="menu-icon">☰</i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Gallery Hero -->
+    <section style="padding: 60px 0; text-align: center; background: var(--secondary-color);">
+        <div class="container">
+            <h1>بيئتنا التعليمية ولحظات التخرج</h1>
+            <p style="color: var(--text-light);">توثيق لحظات النمو والإيمان وفرحة النجاح.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Content -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-grid">
+                <!-- Graduation Photos (New) -->
+                <div class="gallery-item" onclick="openModal('حفل التخرج - الدفعة الأولى', 'assets/images/grad_1.jpg')">
+                    <img src="assets/images/grad_1.jpg" alt="حفل التخرج">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+                <div class="gallery-item" onclick="openModal('فرحة النجاح', 'assets/images/grad_2.jpg')">
+                    <img src="assets/images/grad_2.jpg" alt="فرحة النجاح">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+                <div class="gallery-item" onclick="openModal('تكريم الطلاب', 'assets/images/grad_3.jpg')">
+                    <img src="assets/images/grad_3.jpg" alt="تكريم الطلاب">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+                <div class="gallery-item" onclick="openModal('مسيرة التخرج', 'assets/images/grad_4.jpg')">
+                    <img src="assets/images/grad_4.jpg" alt="مسيرة التخرج">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+                <div class="gallery-item" onclick="openModal('جيل واعد', 'assets/images/grad_5.jpg')">
+                    <img src="assets/images/grad_5.jpg" alt="جيل واعد">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+
+                <!-- Graduation Photos with Frames (New) -->
+                <div class="gallery-item"
+                    onclick="openModal('حفل التخرج - دفعة 2026', 'assets/images/grad_frame_1.jpg')">
+                    <img src="assets/images/grad_frame_1.jpg" alt="خريجة 1">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+                <div class="gallery-item"
+                    onclick="openModal('حفل التخرج - دفعة 2026', 'assets/images/grad_frame_2.jpg')">
+                    <img src="assets/images/grad_frame_2.jpg" alt="خريجة 2">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+                <div class="gallery-item"
+                    onclick="openModal('حفل التخرج - دفعة 2026', 'assets/images/grad_frame_3.jpg')">
+                    <img src="assets/images/grad_frame_3.jpg" alt="خريجة 3">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+                <div class="gallery-item"
+                    onclick="openModal('حفل التخرج - دفعة 2026', 'assets/images/grad_frame_4.jpg')">
+                    <img src="assets/images/grad_frame_4.jpg" alt="خريجة 4">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+                <div class="gallery-item" onclick="openModal('تعلّم الأطفال للقرآن', 'assets/images/children_1.jpg')">
+                    <img src="assets/images/children_1.jpg" alt="تعلم القرآن">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+                <div class="gallery-item" onclick="openModal('نشاط طلابي', 'assets/images/children_2.jpg')">
+                    <img src="assets/images/children_2.jpg" alt="نشاط طلابي">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+                <div class="gallery-item" onclick="openModal('حلقة تعليم نسائية', 'assets/images/women_1.jpg')">
+                    <img src="assets/images/women_1.jpg" alt="حلقة نسائية">
+                    <div class="gallery-overlay">عرض الصورة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Modal for Gallery -->
+    <div id="galleryModal" class="modal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div style="text-align: center; color: white; width: 100%;">
+            <h2 id="modalTitle" style="color: var(--secondary-color); margin-bottom: 20px;"></h2>
+            <img id="modalImg" src=""
+                style="max-width: 90%; max-height: 70vh; border-radius: 10px; border: 2px solid var(--primary-color);">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="direction: rtl; text-align: right;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 style="color: var(--secondary-color);">مركز دار الأرقم</h3>
+                    <p style="opacity: 0.8;">مركز إسلامي مخصص للتعليم وتربية الأطفال والنساء في المجتمع.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="about.html">عن المركز</a></li>
+                        <li><a href="services.html">برامجنا</a></li>
+                        <li><a href="gallery.html">المعرض</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات التواصل</h3>
+                    <ul class="footer-links" style="direction: ltr; text-align: right;">
+                        <li>📍 الموقع: Tawfiiq -yaqshiid -Mogdisho-Somalia</li>
+                        <li>📞 واتساب: +252 615 646 005</li>
+                        <li>📧 البريد: markasdaarularqam@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom" style="text-align: center;">
+                <p>&copy; 2026 مركز دار الأرقم الإسلامي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openModal(title, imgSrc) {
+            document.getElementById('galleryModal').style.display = 'flex';
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalImg').src = imgSrc;
+        }
+        function closeModal() {
+            document.getElementById('galleryModal').style.display = 'none';
+        }
+        window.onclick = function (event) {
+            let modal = document.getElementById('galleryModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

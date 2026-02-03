@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دار الأرقم | اتصل بنا</title>
+    <meta name="description" content="تواصل مع مركز دار الأرقم الإسلامي. راسلنا عبر واتساب أو تفضل بزيارتنا اليوم.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            padding: 80px 0;
+        }
+
+        .contact-info-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--primary-color);
+            text-align: right;
+        }
+
+        .contact-form-container {
+            background: var(--secondary-color);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: right;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+
+<body lang="ar">
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <nav>
+                <a href="index.html" class="logo"
+                    style="display: flex; align-items: center; gap: 15px; text-decoration: none;">
+                    <img src="assets/images/logo.jpg" alt="شعار دار الأرقم" style="height: 60px; border-radius: 5px;">
+                    <span
+                        style="color: var(--primary-color); font-weight: 700; font-size: 1.2rem; white-space: nowrap;">مركز
+                        دار الأرقم للعلوم الشرعية</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">عن المركز</a></li>
+                    <li><a href="services.html">برامجنا</a></li>
+                    <li><a href="gallery.html">المعرض</a></li>
+                    <li><a href="contact.html" class="active">اتصل بنا</a></li>
+                </ul>
+                <div class="mobile-toggle">
+                    <i class="menu-icon">☰</i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contact Hero -->
+    <section class="contact-hero"
+        style="background-color: var(--primary-color); padding: 80px 0; color: var(--white); text-align: center;">
+        <div class="container">
+            <h2 style="color: var(--white); font-size: 3rem;">تواصل معنا</h2>
+            <p style="font-size: 1.25rem; opacity: 0.9;">نحن هنا للإجابة على استفساراتكم والترحيب بكم في مجتمعنا.</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Info Side -->
+                <div class="contact-info">
+                    <div class="contact-info-card">
+                        <h2 style="margin-bottom: 1.5rem;">معلومات التواصل</h2>
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="margin-bottom: 0.5rem; color: var(--accent-color);">📍 موقعنا</h4>
+                            <p>Tawfiiq -yaqshiid -Mogdisho-Somalia</p>
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="margin-bottom: 0.5rem; color: var(--accent-color);">📞 اتصل / واتساب</h4>
+                            <p>+252 615 646 005</p>
+                            <a href="https://wa.me/252615646005" target="_blank" class="whatsapp-btn">
+                                <span>📱</span> دردشة عبر واتساب
+                            </a>
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="margin-bottom: 0.5rem; color: var(--accent-color);">🌐 وسائل التواصل</h4>
+                            <p>تابعونا لآخر الأخبار والتحديثات:</p>
+                            <a href="https://www.facebook.com/profile.php?id=61587029922743" target="_blank"
+                                style="color: #1877F2; font-weight: 600; display: flex; align-items: center; gap: 8px; margin-top: 10px;">
+                                <span>صفحتنا على فيسبوك</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Side -->
+                <div class="contact-form">
+                    <div class="contact-form-container">
+                        <h2 style="margin-bottom: 1.5rem;">أرسلي رسالة</h2>
+                        <form id="contactForm" onsubmit="alert('شكراً لرسالتك! هذا نموذج تجريبي.'); return false;">
+                            <div class="form-group">
+                                <label for="name">اسمك الكامل</label>
+                                <input type="text" id="name" placeholder="أدخلي اسمك الكامل" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">البريد الإلكتروني (اختياري)</label>
+                                <input type="email" id="email" placeholder="أدخلي بريدك الإلكتروني">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">الرسالة</label>
+                                <textarea id="message" rows="5" placeholder="كيف يمكننا مساعدتك؟" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الرسالة</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="direction: rtl; text-align: right;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 style="color: var(--secondary-color);">مركز دار الأرقم</h3>
+                    <p style="opacity: 0.8;">مركز إسلامي مخصص للتعليم وتربية الأطفال والنساء في المجتمع.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="about.html">عن المركز</a></li>
+                        <li><a href="services.html">برامجنا</a></li>
+                        <li><a href="gallery.html">المعرض</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات التواصل</h3>
+                    <ul class="footer-links">
+                        <li>📍 الموقع: Tawfiiq -yaqshiid -Mogdisho-Somalia</li>
+                        <li>📞 واتساب: +252 615 646 005</li>
+                        <li>📧 البريد: markasdaarularqam@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom" style="text-align: center;">
+                <p>&copy; 2026 مركز دار الأرقم الإسلامي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
